@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Juros Compostos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="topbar">
+      <h1>Simulador de Investimentos</h1>
+
+      <div class="theme-toggle">
+        <button id="themeBtn">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="card-head">
+        <div class="icon">💰</div>
+        <div><h2>SIMULADOR DE JUROS COMPOSTOS</h2></div>
+      </div>
+
+      <div class="card-body">
+        <form id="form">
+
+          <div class="grid">
+
+            <div class="field">
+              <div class="label">Valor Inicial</div>
+              <div class="input-row">
+                <div class="prefix">R$</div>
+                <input id="valorInicial" type="text" inputmode="numeric" value="0,00">
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label">Taxa de Juros</div>
+              <div style="display:flex; gap:12px; align-items:center;">
+                <div style="display:flex; align-items:center;">
+                  <div class="prefix">%</div>
+                  <input id="taxa" type="text" inputmode="decimal" value="0,00" style="width:160px; border-radius:0 8px 8px 0;">
+                </div>
+
+                <select id="periodoTipo" class="small">
+                  <option value="anual">ANUAL</option>
+                  <option value="mensal">MENSAL</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label">Período</div>
+              <div class="period-row">
+                <input id="periodo" type="number" value="1" min="0">
+                <select id="periodoUnidade">
+                  <option value="anos">ANOS</option>
+                  <option value="meses">MESES</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label">Investimento Mensal</div>
+              <div class="input-row">
+                <div class="prefix">R$</div>
+                <input id="aporte" type="text" inputmode="numeric" value="0,00">
+              </div>
+            </div>
+
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-clear" id="limpar">LIMPAR</button>
+            <button type="button" class="btn btn-calc" id="calcular">CALCULAR</button>
+          </div>
+
+          <div class="resultado" id="resultado" style="display:none;">
+            <p><strong>Valor final:</strong> <span id="valorFinal">R$ 0,00</span></p>
+            <p><strong>Rendimento líquido estimado:</strong> <span id="rendimento">R$ 0,00</span></p>
+            <p><strong>Total aportado:</strong> <span id="aportado">R$ 0,00</span></p>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Desenvolvido por Gustavo Marques, Todos os direitos reservados.</p>
+    <p>© 2025 Meu Portfólio</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+/* ===============================
+   RESET E FONTE
+================================ */
+* {
+    box-sizing: border-box;
+    font-family: Inter, Roboto, "Segoe UI", Arial, sans-serif;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: #151b4e;
+    color: #222222;
+    transition: background 0.3s, color 0.3s;
+    display: flex;
+    flex-direction: column;
+
+}
+
+/* ===============================
+   TOPBAR
+================================ */
+.topbar {
+    background: #080024;
+    color: #fff;
+    position: relative;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: center;  /* 👈 Centraliza o conteúdo */
+    align-items: center;
+}
+
+.topbar h1 {
+    font-size: 44px;
+    margin: 0;
+    font-weight: 700;
+    text-align: center;
+}
+
+
+
+.topbar .breadcrumb {
+    font-size: 12px;
+    opacity: .6;
+    margin-bottom: 8px;
+}
+
+
+/* ===============================
+   BOTÃO DE TEMA (CLARO/ESCURO)
+================================ */ 
+/* Botão de tema */
+/* Botão de tema */
+#themeBtn {
+    font-size: 20px;           /* Ícone grande */
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;        /* Deixa redondo */
+    border: 3px solid #ffffff; /* Borda roxa */
+    background: transparent;   /* Fundo transparente */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s ease;
+}
+
+/* Efeito ao passar o mouse */
+#themeBtn:hover {
+    box-shadow: 0 0 10px rgba(116, 145, 240, 0.993);
+    background-color: #0c3f6b;
+}
+   
+/* Botão de tema posicionado no canto, sem atrapalhar o h1 */
+.theme-toggle {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+.spin {
+    animation: spinIcon 0.6s ease;
+}
+
+@keyframes spinIcon {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* ===============================
+   WRAPPER CENTRAL
+================================ */
+.wrap {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* ===============================
+   CARD
+================================ */
+.card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(77, 87, 228, 0.12);
+    overflow: hidden;
+    transition: background 0.3s;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    padding: 18px 26px;
+    background: linear-gradient(90deg, #080024, #0c3f6b);
+    color: #fff;
+}
+
+.card-head .icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 14px;
+    font-size: 22px;
+}
+
+.card-head h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* ===============================
+   BODY DO CARD
+================================ */
+.card-body {
+    padding: 28px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.input-row {
+    display: flex;
+}
+
+.prefix {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 12px;
+    background: #f3f3f3;
+    border: 1px solid #e6e6e6;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    color: #666;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #e6e6e6;
+    border-radius: 0 8px 8px 0;
+    background: #fff;
+    transition: background 0.3s, color 0.3s;
+}
+
+select.small {
+    width: 140px;
+    margin-left: 12px;
+}
+
+/* ===============================
+   PERÍODO
+================================ */
+.period-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.period-row input {
+    flex: 1;
+}
+
+.period-row select {
+    width: 120px;
+}
+
+/* ===============================
+   BOTÕES
+================================ */
+.actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.btn {
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 0;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+/* Botão limpar */
+.btn-clear {
+    background: #fff;
+    border: 1px solid #121741;
+}
+
+.btn-clear:hover {
+    background: #121741;
+    border: 1px solid #fff;
+    color: #fff;
+}
+
+/* Botão calcular */
+.btn-calc {
+    background: #121741;
+    color: #fff;
+    border: 1px solid #fff;
+}
+
+.btn-calc:hover {
+    background: #fff;
+    color: #121741;
+    border: 1px solid #121741;
+}
+
+/* ===============================
+   RESULTADO
+================================ */
+.resultado {
+    margin-top: 22px;
+    padding: 16px;
+    background: #fafafa;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+    transition: background 0.3s;
+}
+
+.resultado p {
+    margin: 6px 0;
+}
+
+ footer {
+    margin-top: auto;    /* empurra o footer para o fim da página */
+    text-align: center;
+    padding: 2px;
+    color:#fff;
+    background: #080024;
+}
+
+/* ===============================
+   TEMA CLARO (LIGHT MODE)
+================================ */
+.light-theme {
+    background: linear-gradient(135deg, #e8dcff, #d1b3ff, #b388ff, #ffffff);
+    color: #111;
+}
+
+.light-theme .topbar {
+    background: #ffffff;
+    color: #7534c0;
+    
+}
+
+.light-theme #themeBtn {
+    color: #111;
+}
+
+.light-theme .card {
+    background: #ffffff;
+}
+
+.light-theme .resultado {
+    background: #ffffff;
+}
+S
+.light-theme input,
+.light-theme select {
+    background: #fff;
+    color: #111;
+}
+.card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(145, 66, 248, 0.12);
+    overflow: hidden;
+    transition: background 0.3s;
+}
+
+.light-theme .card-head {
+    display: flex;
+    align-items: center;
+    padding: 18px 26px;
+    background: linear-gradient(100deg, #b388ff, #ccb0ff);
+    color: #fff;
+}
+
+.light-theme .card-head .icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 14px;
+    font-size: 22px;
+}
+
+.light-theme    #themeBtn {
+    font-size: 20px;           /* Ícone grande */
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;        /* Deixa redondo */
+    border: 3px solid #7534C0; /* Borda roxa */
+    background: transparent;   /* Fundo transparente */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s ease;
+}
+
+/* Efeito ao passar o mouse */
+.light-theme #themeBtn:hover {
+    box-shadow: 0 0 10px rgb(205, 149, 255);
+    background-color: #ddc0f8;
+}
+
+/* Botão limpar */
+ .light-theme .btn-clear {
+    background: #fff;
+    color: #7534C0;
+    border: 1px solid #7534C0;
+}
+
+.light-theme .btn-clear:hover {
+    background: #DDC0F8;
+    color: #fff;
+    border: 1px solid #DDC0F8;
+}
+
+/* Botão calcular */
+ .light-theme .btn-calc {
+    background: #DDC0F8;
+    color: #fff;
+    border: 1px solid #DDC0F8;
+}
+
+ .light-theme .btn-calc:hover {
+    background: #fff;
+    color: #7534C0;
+    border: 1px solid #7534C0;
+}
+
+ .light-theme footer {
+    margin-top: auto;    /* empurra o footer para o fim da página */
+    text-align: center;
+    padding: 2px;
+    color:#fff;
+    background: linear-gradient(135deg, #e8dcff, #d1b3ff, #b388ff, #ffffff);
+}
+
+footer p {
+    margin: 2px 0;   /* diminui o espaço vertical */
+}
+
+
+/* ===============================
+   RESPONSIVIDADE
+================================ */
+@media (max-width: 800px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 800px) {
+
+    /* Inputs ocupam a tela inteira */
+    input[type="text"],
+    input[type="number"],
+    select {
+        width: 100% !important;
+    }
+
+    /* Linha do período vira uma coluna */
+    .period-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .period-row select {
+        width: 100% !important;
+    }
+
+    /* Botões centralizados e maiores */
+    .actions {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    /* Card mais compacto no celular */
+    .card-body {
+        padding: 20px;
+    }
+
+    /* Header do card ajustado para telas pequenas */
+    .card-head h2 {
+        font-size: 16px;
+    }
+
+    /* Footer mais proporcional no mobile */
+    footer {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    /* Botão do tema reduzido para não ocupar tanto espaço */
+    #themeBtn {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+
+    .theme-toggle {
+        right: 15px;
+    }
+}
+
